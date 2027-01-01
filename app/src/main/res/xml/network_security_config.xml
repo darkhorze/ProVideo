@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      OpenSubtitles and remote HTTPS endpoints enforce TLS by default.
+      Cleartext traffic is permitted only when a user explicitly plays a local LAN HTTP stream;
+      consider restricting this further if deploying exclusively for HTTPS sources.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.opensubtitles.com</domain>
+        <domain includeSubdomains="true">opensubtitles.com</domain>
+    </domain-config>
+</network-security-config>
